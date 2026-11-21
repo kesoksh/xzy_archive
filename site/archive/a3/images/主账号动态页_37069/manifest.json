@@ -1,4 +1,4 @@
-﻿{
+{
   "html": "3706927737473467_dynamic.html",
   "total": 74,
   "ok": 74,
@@ -527,6 +527,14 @@
       "url": "https://i1.hdslb.com/bfs/archive/39d249820979227b74565168f9944326cc9125d3.jpg",
       "file": "远程补_21875e3b14.jpg",
       "bytes": 175584,
+      "ok": true,
+      "_added_by": "localize_images.js"
+    },
+    {
+      "index": 76,
+      "url": "https://i2.hdslb.com/bfs/archive/64cde0162de29c35924c555e00a1eaf3254788a8.jpg",
+      "file": "图_195c6e503d.jpg",
+      "bytes": 123604,
       "ok": true,
       "_added_by": "localize_images.js"
     }

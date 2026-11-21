@@ -1,5 +1,5 @@
 {
-  "updated": "2026/11/15",
+  "updated": "2026/11/21",
   "items": [
     {
       "id": "a7",
@@ -23,8 +23,8 @@
       "id": "a3",
       "title": "互联网小章鱼 的动态存档",
       "file": "site/archive/a3/index.html",
-      "time": "2026-10-18 10:55",
-      "desc": "共 15 条动态，全部时间",
+      "time": "2026-11-21 12:48",
+      "desc": "共 16 条动态，全部时间",
       "tag": "B站动态",
       "zone": "history"
     },
@@ -50,8 +50,8 @@
       "id": "a4",
       "title": "杉原夜季Official 的动态存档",
       "file": "site/archive/a4/index.html",
-      "time": "2026-11-15 20:46",
-      "desc": "共 41 条动态，2026-07-30 以来",
+      "time": "2026-11-21 12:48",
+      "desc": "共 43 条动态，2026-07-30 以来",
       "tag": "B站动态",
       "zone": "history"
     },

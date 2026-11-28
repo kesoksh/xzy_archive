@@ -1,5 +1,97 @@
 [
   {
+    "id": "1274989762281734149",
+    "type": "DYNAMIC_TYPE_AV",
+    "is_orig": false,
+    "pub_ts": 1795695087,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "117682657560199",
+    "bvid": "BV1Tg17zbEXQ",
+    "text": "",
+    "kind": "视频",
+    "title": "『花园1 Boss演示』预言家玛帕斯 & 渡鸦劳姆",
+    "url": "https://www.bilibili.com/video/BV1Tg17zbEXQ",
+    "pics": [
+      "https://i0.hdslb.com/bfs/archive/34c1aba6c0cd2e133b81a6871a6715de2b203c0a.jpg"
+    ],
+    "extra": "125 播放 / 0 弹幕 · 04:25",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 10
+    },
+    "link": "https://t.bilibili.com/1274989762281734149"
+  },
+  {
+    "id": "1274887310175895558",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1795671233,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "416791045",
+    "bvid": "",
+    "text": "推荐几首shimaL的曲子\n这位是我网易云启蒙曲师，真没想到现在还有他的音游原创\n\n分享shimaL的单曲《Speirapyrgos (Original Mix)》https://163cn.tv/blSquGvz (@网易云音乐)\n\n分享shimaL的单曲《Alphaseeker (Original Mix)》https://163cn.tv/blSqw43r (@网易云音乐)\n\n分享Shimal的单曲《Atlantis (Original Mix)》https://163cn.tv/blSq31Q7 (@网易云音乐)",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1274887310175895558",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 9
+    },
+    "link": "https://t.bilibili.com/1274887310175895558"
+  },
+  {
+    "id": "1274882516968275973",
+    "type": "DYNAMIC_TYPE_FORWARD",
+    "is_orig": false,
+    "pub_ts": 1795670117,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "1274882516968275973",
+    "bvid": "",
+    "text": "…shimaL？？？",
+    "kind": "纯文本",
+    "title": "",
+    "url": "",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 1,
+      "like": 6
+    },
+    "link": "https://t.bilibili.com/1274882516968275973",
+    "orig": {
+      "id": "1274848943234088982",
+      "type": "DYNAMIC_TYPE_AV",
+      "is_orig": true,
+      "pub_ts": 1795662300,
+      "author": "旋转音律Rotaeno",
+      "face": "https://i1.hdslb.com/bfs/face/b0d66d785998086023744649f861c09d34236423.jpg",
+      "rid": "",
+      "bvid": "BV1NNyzzEEy5",
+      "text": "第四章《枯萎的花》收录歌曲正式公开！\n本次主线章节将收录13首原创新曲。\n2026年12月10日，旋转音律Rotaeno v3.0 正式推出！\n\n▼曲目列表\n♪ Evermore by: Felysrator feat. Sennzai\n♪ Liminal Mechanism by: Radianth\n♪ Chronodeluge by: WhiteSakata feat. トガリトガ\n♪ Ribbon Stride by: Yu-dachi\n♪ willing sacrifice by: Frums\n♪ Diffracted Effervescence by: shimaL\n♪ sketchpad!! ♬˚.★ by: AQUASINE & Silentroom\n♪ Lux Incerta by: satella & Taishi\n♪ シオン by: wa.\n♪ Starlit_lining by: Nego_tiator\n♪ 芙蓉之夢 by: bermei.inazawa feat. 茶太\n...&...?\n \n「星魂与你们同在...」\n「与我们的心灵同在...」",
+      "kind": "视频",
+      "title": "【旋转音律Rotaeno】主线故事第四章「梵褚星-枯萎的花」- 曲目预览",
+      "url": "https://www.bilibili.com/video/BV1NNyzzEEy5",
+      "pics": [
+        "https://i2.hdslb.com/bfs/archive/85a90e2d55a9b5f0405ffdb1b7f758dca0d9c045.jpg"
+      ],
+      "extra": "13.6万 播放 / 414 弹幕 · 03:42",
+      "stats": {
+        "fwd": 0,
+        "cmt": 0,
+        "like": 0
+      },
+      "link": "https://t.bilibili.com/1274848943234088982"
+    }
+  },
+  {
     "id": "1271893636363059209",
     "type": "DYNAMIC_TYPE_FORWARD",
     "is_orig": false,

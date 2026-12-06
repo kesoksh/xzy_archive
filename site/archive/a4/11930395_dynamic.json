@@ -1,5 +1,51 @@
 [
   {
+    "id": "1278394567556595750",
+    "type": "DYNAMIC_TYPE_FORWARD",
+    "is_orig": false,
+    "pub_ts": 1796487830,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "1278394567556595750",
+    "bvid": "",
+    "text": "分享动态",
+    "kind": "纯文本",
+    "title": "",
+    "url": "",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 6
+    },
+    "link": "https://t.bilibili.com/1278394567556595750",
+    "orig": {
+      "id": "1236386407230996520",
+      "type": "DYNAMIC_TYPE_AV",
+      "is_orig": true,
+      "pub_ts": 1786707043,
+      "author": "长夜独白录",
+      "face": "https://i1.hdslb.com/bfs/face/d681f1d4274a494f39616814288058f4e863c959.jpg",
+      "rid": "",
+      "bvid": "BV13ZgA64EXc",
+      "text": "喜欢的宝宝们就点个赞和关注叭૮₍ɵ̷﹏ɵ̷̥̥᷅₎ა\n视频中的表情包是@春也Haruya 老师的作品，老师画的很可爱≽^⚈⩊⚈^≼",
+      "kind": "视频",
+      "title": "欺骗一个男孩子的感情有多简单",
+      "url": "https://www.bilibili.com/video/BV13ZgA64EXc",
+      "pics": [
+        "https://i2.hdslb.com/bfs/archive/b61bda8a21159bc7896ddddd3a7acad4236c541b.jpg"
+      ],
+      "extra": "105.3万 播放 / 4801 弹幕 · 01:46",
+      "stats": {
+        "fwd": 0,
+        "cmt": 0,
+        "like": 0
+      },
+      "link": "https://t.bilibili.com/1236386407230996520"
+    }
+  },
+  {
     "id": "1276537986346909698",
     "type": "DYNAMIC_TYPE_DRAW",
     "is_orig": false,

@@ -894,6 +894,47 @@ def back_href_for(out_path: Path) -> str:
     return rel.replace("\\", "/")
 
 
+def dyn_title(r: dict) -> str:
+    """提取动态标题，用于导览栏；无标题时取正文首行。"""
+    t = (r.get("title") or "").strip()
+    if t:
+        return t
+    text = (r.get("text") or "").strip()
+    if text:
+        return text.split("\n")[0][:60]
+    return "无标题"
+
+
+TOC_JS = """
+<script>
+(function(){
+  var toc = document.getElementById('toc-list');
+  var input = document.getElementById('toc-search');
+  var items = Array.prototype.slice.call(toc.querySelectorAll('li'));
+  input.addEventListener('input', function(){
+    var q = input.value.toLowerCase();
+    items.forEach(function(li){
+      li.style.display = li.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+    });
+  });
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var id = entry.target.getAttribute('id');
+        toc.querySelectorAll('a').forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, {rootMargin: '-15% 0px -70% 0px', threshold: 0});
+  document.querySelectorAll('article.dyn').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+"""
+
+
 def render_html(records: list[dict], mid: str, since_text: str, back_href: str = "index.html") -> str:
     e = html.escape
     nick = next((r.get("author") for r in records if r.get("author")), "（未知）")
@@ -902,8 +943,9 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
     for r in records:
         counts[r["type"]] = counts.get(r["type"], 0) + 1
     count_text = " · ".join(f"{TYPE_NAME.get(k, k)} {v}" for k, v in counts.items())
+    toc_items = []
     cards = []
-    for r in records:
+    for i, r in enumerate(records, 1):
         tname = TYPE_NAME.get(r["type"], r["type"])
         kind = (
             f'<span class="badge kind">{e(r["kind"])}</span>'
@@ -911,12 +953,18 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
             else ""
         )
         orig = f'<div class="orig">{render_card(r["orig"])}</div>' if r.get("orig") else ""
+        title = dyn_title(r)
         cards.append(
-            f'<article class="dyn">\n'
-            f'  <div class="dyn-head"><span class="time">{fmt_ts(r["pub_ts"]) if r.get("pub_ts") else ""}</span>'
+            f'<article class="dyn" id="dyn-{i}" style="scroll-margin-top:96px;">\n'
+            f'  <div class="dyn-head"><span class="num">#{i}</span><span class="time">{fmt_ts(r["pub_ts"]) if r.get("pub_ts") else ""}</span>'
             f'<span class="badge">{e(tname)}</span>{kind}</div>\n'
-            f"  {render_card(r)}\n  {orig}\n</article>"
+            f'  <div class="d-title">{e(title)}</div>\n'
+            f"  {render_card(r)}\n  {orig}\n"
+            f'  <a class="back-to-toc" href="#toc">↑ 返回目录</a>\n'
+            f"</article>"
         )
+        toc_items.append(f'<li><a href="#dyn-{i}">#{i} {e(title)}</a></li>')
+    toc_html = f'<ul id="toc-list">{"".join(toc_items)}</ul>'
     avatar = f'<img class="avatar" src="{e(face)}" alt="{e(nick)}的头像">' if face else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -929,7 +977,16 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:#f6f7f8; color:var(--text);
     font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; font-size:15px; line-height:1.75; }}
-  .container {{ max-width:820px; margin:0 auto; padding:28px 16px 64px; }}
+  .wrap {{ display:flex; gap:24px; margin-top:10px; }}
+  .toc {{ width:260px; flex-shrink:0; position:sticky; top:48px; height:fit-content; }}
+  .toc h3 {{ font-size:16px; margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }}
+  .toc input {{ width:100%; padding:6px 8px; font-size:13px; margin-bottom:10px; border:1px solid var(--line); border-radius:4px; background:#fff; box-sizing:border-box; }}
+  .toc ul {{ list-style:none; margin:0; padding:0; overflow:auto; max-height:70vh; }}
+  .toc li {{ margin-bottom:6px; font-size:13px; }}
+  .toc li a {{ text-decoration:none; color:var(--text); display:block; padding:4px 8px; border-radius:4px; }}
+  .toc li a:hover {{ background:#f1f2f3; color:var(--accent); }}
+  .toc li a.active {{ background:var(--accent); color:#fff; }}
+  .main {{ flex:1; min-width:0; }}
   header.page h1 {{ font-size:24px; margin:0 0 6px; }}
   header.page .head {{ display:flex; align-items:center; gap:14px; margin-bottom:6px; }}
   header.page .avatar {{ width:56px; height:56px; border-radius:50%; object-fit:cover;
@@ -937,6 +994,7 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
   header.page .sub {{ color:var(--muted); font-size:14px; margin-bottom:20px; }}
   .dyn {{ background:#fff; border-radius:8px; padding:18px 22px; margin-bottom:16px; }}
   .dyn-head {{ display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }}
+  .num {{ color:var(--muted); font-size:12px; }}
   .time {{ color:var(--muted); font-size:13px; }}
   .badge {{ font-size:12px; background:#f1f2f3; color:var(--muted); border-radius:3px; padding:1px 7px; }}
   .badge.kind {{ background:#eaf4fb; color:var(--blue); }}
@@ -973,18 +1031,32 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
     text-decoration:none; border:1px solid var(--line); border-radius:18px;
     box-shadow:0 2px 8px rgba(0,0,0,.08); transition:.15s; }}
   .back-home:hover {{ color:var(--accent); border-color:var(--accent); transform:translateY(-1px); }}
+  .back-to-toc {{ display:inline-block; margin-top:10px; font-size:12px; color:var(--blue); text-decoration:none; }}
+  .back-to-toc:hover {{ color:var(--accent); text-decoration:underline; }}
   @media print {{ .back-home {{ display:none; }} }}
+  @media (max-width:768px){{
+    .wrap {{ flex-direction:column; }}
+    .toc {{ width:auto; position:static; }}
+  }}
 </style>
 </head>
 <body>
 <a class="back-home" href="{back_href}">← 返回主页</a>
-<div class="container">
-<header class="page">
-  <div class="head">{avatar}<h1>{e(nick)}（UID {mid}）的动态</h1></div>
-  <div class="sub">时间范围：{e(since_text)} · 共 {len(records)} 条 · {e(count_text)}</div>
-</header>
-{chr(10).join(cards)}
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h3>动态导览</h3>
+    <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
+    {toc_html}
+  </nav>
+  <main class="main">
+    <header class="page">
+      <div class="head">{avatar}<h1>{e(nick)}（UID {mid}）的动态</h1></div>
+      <div class="sub">时间范围：{e(since_text)} · 共 {len(records)} 条 · {e(count_text)}</div>
+    </header>
+    {chr(10).join(cards)}
+  </main>
 </div>
+{TOC_JS}
 </body>
 </html>
 """

@@ -230,6 +230,36 @@ def stats_line(art_stats: dict, dyn_stats: dict) -> str:
     return " · ".join(pieces)
 
 
+TOC_JS = """
+<script>
+(function(){
+  var toc = document.getElementById('toc-list');
+  var input = document.getElementById('toc-search');
+  var items = Array.prototype.slice.call(toc.querySelectorAll('li'));
+  input.addEventListener('input', function(){
+    var q = input.value.toLowerCase();
+    items.forEach(function(li){
+      li.style.display = li.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+    });
+  });
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var id = entry.target.getAttribute('id');
+        toc.querySelectorAll('a').forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, {rootMargin: '-15% 0px -70% 0px', threshold: 0});
+  document.querySelectorAll('article.card').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+"""
+
+
 def render_page(
     *,
     title: str,
@@ -253,6 +283,7 @@ def render_page(
         f'<a class="d-link" href="{e(href)}" target="_blank">{e(label)}</a>'
         for href, label in links
     )
+    toc_html = f'<ul id="toc-list"><li><a href="#dyn-1">#{e(title)}</a></li></ul>'
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -265,7 +296,16 @@ def render_page(
   body {{ margin:0; background:#f6f7f8; color:var(--text);
     font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
     font-size:16px; line-height:1.8; }}
-  .container {{ max-width:860px; margin:0 auto; padding:32px 20px 64px; }}
+  .wrap {{ display:flex; gap:24px; margin-top:10px; }}
+  .toc {{ width:260px; flex-shrink:0; position:sticky; top:48px; height:fit-content; }}
+  .toc h3 {{ font-size:16px; margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }}
+  .toc input {{ width:100%; padding:6px 8px; font-size:13px; margin-bottom:10px; border:1px solid var(--line); border-radius:4px; background:#fff; box-sizing:border-box; }}
+  .toc ul {{ list-style:none; margin:0; padding:0; overflow:auto; max-height:70vh; }}
+  .toc li {{ margin-bottom:6px; font-size:13px; }}
+  .toc li a {{ text-decoration:none; color:var(--text); display:block; padding:4px 8px; border-radius:4px; }}
+  .toc li a:hover {{ background:#f1f2f3; color:var(--accent); }}
+  .toc li a.active {{ background:var(--accent); color:#fff; }}
+  .main {{ flex:1; min-width:0; }}
   .card {{ background:#fff; border-radius:8px; padding:32px 40px; }}
   .cover {{ width:100%; border-radius:6px; margin-bottom:20px; border:1px solid var(--line); }}
   h1.title {{ font-size:28px; line-height:1.4; margin:0 0 16px; }}
@@ -296,25 +336,37 @@ def render_page(
     box-shadow:0 2px 8px rgba(0,0,0,.08); transition:.15s; }}
   .back-home:hover {{ color:var(--accent); border-color:var(--accent); transform:translateY(-1px); }}
   @media print {{ .back-home {{ display:none; }} }}
+  @media (max-width:768px){{
+    .wrap {{ flex-direction:column; }}
+    .toc {{ width:auto; position:static; }}
+  }}
 </style>
 </head>
 <body>
 <a class="back-home" href="{back_href}">← 返回主页</a>
-<div class="container">
-<article class="card">
-  {cover_html}
-  <h1 class="title">{e(title)}</h1>
-  <div class="meta">{avatar}<div>
-      <div class="name">{e(author)}</div>
-      <div>{e(time_text)}{(' · ' + e(type_label)) if type_label else ''}</div>
-    </div>
-  </div>
-  {body_html}
-  {orig_html}
-  <div class="stats">{stats_html}<div class="source">{e(source_note)}</div></div>
-  <div class="src-links">{links_html}</div>
-</article>
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h3>动态导览</h3>
+    <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
+    {toc_html}
+  </nav>
+  <main class="main">
+    <article class="card" id="dyn-1" style="scroll-margin-top:96px;">
+      {cover_html}
+      <h1 class="title">{e(title)}</h1>
+      <div class="meta">{avatar}<div>
+          <div class="name">{e(author)}</div>
+          <div>{e(time_text)}{(' · ' + e(type_label)) if type_label else ''}</div>
+        </div>
+      </div>
+      {body_html}
+      {orig_html}
+      <div class="stats">{stats_html}<div class="source">{e(source_note)}</div></div>
+      <div class="src-links">{links_html}</div>
+    </article>
+  </main>
 </div>
+{TOC_JS}
 </body>
 </html>
 """

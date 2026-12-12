@@ -22,12 +22,12 @@
   .toc-clear:hover { color:var(--text); }
   .toc ul { list-style:none; margin:0; padding:0; overflow:auto; max-height:72vh; }
   .toc li { margin:0 0 7px 0; }
-  .toc li a { display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text); padding:7px 10px; border-radius:6px; font-size:13px; transition:all .15s; }
-  .toc li a .num { color:var(--muted); font-size:11px; min-width:16px; text-align:center; }
-  .toc li a .title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .toc li a { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); padding:9px 12px; border-radius:8px; font-size:13px; transition:all .15s; }
+  .toc li a .num { color:var(--muted); font-size:12px; min-width:20px; text-align:center; }
+  .toc li a .title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
   .toc li a .badge { font-size:10px; padding:1px 6px; border-radius:10px; }
   .toc li a:hover { background:#f4f5f7; color:var(--accent); }
-  .toc li a.active { background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:7px; }
+  .toc li a.active { background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:8px; }
   .toc-empty { text-align:center; color:var(--muted); padding:20px; font-size:13px; display:none; }
   .main { flex:1; min-width:0; }
   .card { background:#fff; border-radius:8px; padding:32px 40px; }
@@ -61,7 +61,7 @@
 </style>
 <a class="back-home" href="../../../index.html">← 返回主页</a>
 <div class="wrap">
-      <nav class="toc" id="toc">
+        <nav class="toc" id="toc">
     <div class="toc-head">
       <h3 class="toc-title">动态导览</h3>
       <span class="toc-count" id="toc-count">1</span>
@@ -277,10 +277,10 @@
       var match = li.textContent.toLowerCase().indexOf(q) >= 0;
       li.style.display = match ? '' : 'none';
       if (match) shown++;
-    });
+    };
     if (emptyMsg) emptyMsg.style.display = shown ? 'none' : 'block';
     if (clearBtn) clearBtn.style.display = q ? 'inline' : 'none';
-  }
+  };
   input.addEventListener('input', function(){ filter(input.value); });
   if (clearBtn){
     clearBtn.addEventListener('click', function(){
@@ -289,7 +289,7 @@
       filter('');
       input.focus();
     });
-  }
+  };
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ input.value = ''; clearBtn && (clearBtn.style.display='none'); filter(''); }
   });
@@ -319,6 +319,6 @@
     observer.observe(el);
   });
 })();
-</script></script></script></script></script>
+</script></script></script></script></script></script>
 </body>
 </html>

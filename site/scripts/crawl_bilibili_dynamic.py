@@ -1027,11 +1027,12 @@ def render_html(records: list[dict], mid: str, since_text: str, back_href: str =
   .toc-clear:hover {{ color:var(--text); }}
   .toc ul {{ list-style:none; margin:0; padding:0; overflow:auto; max-height:72vh; }}
   .toc li {{ margin:0 0 7px 0; }}
-  .toc li a {{ display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text); padding:7px 10px; border-radius:6px; font-size:13px; transition:all .15s; }}
-  .toc li a .num {{ color:var(--muted); font-size:11px; min-width:16px; text-align:center; }}
-  .toc li a .title {{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
-  .toc li a .badge {{ font-size:10px; padding:1px 6px; border-radius:10px; }}
-  .toc li a:hover {{ background:#f4f5f7; color:var(--accent); }}
+  .toc li a { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); padding:9px 12px; border-radius:8px; font-size:13px; transition:all .15s; }
+.toc li a .num { color:var(--muted); font-size:12px; min-width:20px; text-align:center; }
+.toc li a .title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
+.toc li a .badge { font-size:10px; padding:1px 6px; border-radius:10px; }
+.toc li a:hover { background:#f4f5f7; color:var(--accent); }
+.toc li a.active { background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:8px; }.toc li a:hover {{ background:#f4f5f7; color:var(--accent); }}
   .toc li a.active {{ background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:7px; }}
   .toc-empty {{ text-align:center; color:var(--muted); padding:20px; font-size:13px; display:none; }}
   .main {{ flex:1; min-width:0; }}

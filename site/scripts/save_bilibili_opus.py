@@ -235,23 +235,58 @@ TOC_JS = """
 (function(){
   var toc = document.getElementById('toc-list');
   var input = document.getElementById('toc-search');
+  var clearBtn = document.getElementById('toc-clear');
+  var emptyMsg = document.getElementById('toc-empty');
+  var countEl = document.getElementById('toc-count');
   var items = Array.prototype.slice.call(toc.querySelectorAll('li'));
-  input.addEventListener('input', function(){
-    var q = input.value.toLowerCase();
+  var total = items.length;
+  if (countEl) countEl.textContent = total;
+
+  function filter(q){
+    q = (q||'').toLowerCase();
+    var shown = 0;
     items.forEach(function(li){
-      li.style.display = li.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+      var match = li.textContent.toLowerCase().indexOf(q) >= 0;
+      li.style.display = match ? '' : 'none';
+      if (match) shown++;
     });
+    if (emptyMsg) emptyMsg.style.display = shown ? 'none' : 'block';
+    if (clearBtn) clearBtn.style.display = q ? 'inline' : 'none';
+  }
+  input.addEventListener('input', function(){ filter(input.value); });
+  if (clearBtn){
+    clearBtn.addEventListener('click', function(){
+      input.value = '';
+      clearBtn.style.display = 'none';
+      filter('');
+      input.focus();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ input.value = ''; clearBtn && (clearBtn.style.display='none'); filter(''); }
+  });
+  toc.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a || !a.hash) return;
+    e.preventDefault();
+    var el = document.querySelector(a.hash);
+    if (el){
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.pushState(null, '', a.hash);
+    }
   });
   var observer = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.isIntersecting) {
         var id = entry.target.getAttribute('id');
         toc.querySelectorAll('a').forEach(function(a){
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          var act = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('active', act);
+          if (act){ a.scrollIntoView({block:'nearest', inline:'nearest'}); }
         });
       }
     });
-  }, {rootMargin: '-15% 0px -70% 0px', threshold: 0});
+  }, {rootMargin: '-10% 0px -65% 0px', threshold: 0});
   document.querySelectorAll('article.card').forEach(function(el){
     observer.observe(el);
   });
@@ -283,7 +318,8 @@ def render_page(
         f'<a class="d-link" href="{e(href)}" target="_blank">{e(label)}</a>'
         for href, label in links
     )
-    toc_html = f'<ul id="toc-list"><li><a href="#dyn-1">#{e(title)}</a></li></ul>'
+    badge_html = f'<span class="badge">{e(type_label)}</span>' if type_label else ''
+    toc_html = f'<ul id="toc-list"><li><a href="#dyn-1"><span class="num">#1</span><span class="title">{e(title)}</span>{badge_html}</a></li></ul>'
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -297,14 +333,24 @@ def render_page(
     font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
     font-size:16px; line-height:1.8; }}
   .wrap {{ display:flex; gap:24px; margin-top:10px; }}
-  .toc {{ width:260px; flex-shrink:0; position:sticky; top:48px; height:fit-content; }}
-  .toc h3 {{ font-size:16px; margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }}
-  .toc input {{ width:100%; padding:6px 8px; font-size:13px; margin-bottom:10px; border:1px solid var(--line); border-radius:4px; background:#fff; box-sizing:border-box; }}
-  .toc ul {{ list-style:none; margin:0; padding:0; overflow:auto; max-height:70vh; }}
-  .toc li {{ margin-bottom:6px; font-size:13px; }}
-  .toc li a {{ text-decoration:none; color:var(--text); display:block; padding:4px 8px; border-radius:4px; }}
-  .toc li a:hover {{ background:#f1f2f3; color:var(--accent); }}
-  .toc li a.active {{ background:var(--accent); color:#fff; }}
+  .toc {{ width:280px; flex-shrink:0; position:sticky; top:48px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }}
+  .toc-head {{ display:flex; align-items:center; justify-content:space-between; margin:0 0 10px 0; }}
+  .toc-title {{ font-size:15px; font-weight:700; color:var(--text); margin:0; }}
+  .toc-count {{ font-size:12px; color:var(--muted); background:#f1f2f3; padding:2px 8px; border-radius:10px; }}
+  .toc-search-wrap {{ position:relative; margin-bottom:14px; }}
+  .toc input {{ width:100%; padding:8px 10px; font-size:13px; border:1px solid var(--line); border-radius:6px; background:#fafbfc; box-sizing:border-box; }}
+  .toc input:focus {{ outline:none; border-color:var(--accent); }}
+  .toc-clear {{ position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:18px; line-height:1; color:var(--muted); cursor:pointer; display:none; }}
+  .toc-clear:hover {{ color:var(--text); }}
+  .toc ul {{ list-style:none; margin:0; padding:0; overflow:auto; max-height:72vh; }}
+  .toc li {{ margin:0 0 7px 0; }}
+  .toc li a {{ display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text); padding:7px 10px; border-radius:6px; font-size:13px; transition:all .15s; }}
+  .toc li a .num {{ color:var(--muted); font-size:11px; min-width:16px; text-align:center; }}
+  .toc li a .title {{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+  .toc li a .badge {{ font-size:10px; padding:1px 6px; border-radius:10px; }}
+  .toc li a:hover {{ background:#f4f5f7; color:var(--accent); }}
+  .toc li a.active {{ background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:7px; }}
+  .toc-empty {{ text-align:center; color:var(--muted); padding:20px; font-size:13px; display:none; }}
   .main {{ flex:1; min-width:0; }}
   .card {{ background:#fff; border-radius:8px; padding:32px 40px; }}
   .cover {{ max-width:600px; max-height:360px; object-fit:cover; border-radius:6px; margin-bottom:20px; border:1px solid var(--line); display:block; }}
@@ -346,9 +392,16 @@ def render_page(
 <a class="back-home" href="{back_href}">← 返回主页</a>
 <div class="wrap">
   <nav class="toc" id="toc">
-    <h3>动态导览</h3>
-    <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
-    {toc_html}
+    <div class="toc-head">
+      <h3 class="toc-title">动态导览</h3>
+      <span class="toc-count" id="toc-count">1</span>
+    </div>
+    <div class="toc-search-wrap">
+      <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
+      <span class="toc-clear" id="toc-clear">×</span>
+    </div>
+    <ul id="toc-list">{toc_html}</ul>
+    <p class="toc-empty" id="toc-empty">未找到匹配项</p>
   </nav>
   <main class="main">
     <article class="card" id="dyn-1" style="scroll-margin-top:96px;">

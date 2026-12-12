@@ -10,14 +10,24 @@
   body { margin:0; background:#f6f7f8; color:var(--text);
     font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; font-size:15px; line-height:1.75; }
   .wrap { display:flex; gap:24px; margin-top:10px; }
-  .toc { width:260px; flex-shrink:0; position:sticky; top:48px; height:fit-content; }
-  .toc h3 { font-size:16px; margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
-  .toc input { width:100%; padding:6px 8px; font-size:13px; margin-bottom:10px; border:1px solid var(--line); border-radius:4px; background:#fff; box-sizing:border-box; }
-  .toc ul { list-style:none; margin:0; padding:0; overflow:auto; max-height:70vh; }
-  .toc li { margin-bottom:6px; font-size:13px; }
-  .toc li a { text-decoration:none; color:var(--text); display:block; padding:4px 8px; border-radius:4px; }
-  .toc li a:hover { background:#f1f2f3; color:var(--accent); }
-  .toc li a.active { background:var(--accent); color:#fff; }
+  .toc { width:280px; flex-shrink:0; position:sticky; top:48px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .toc-head { display:flex; align-items:center; justify-content:space-between; margin:0 0 10px 0; }
+  .toc-title { font-size:15px; font-weight:700; color:var(--text); margin:0; }
+  .toc-count { font-size:12px; color:var(--muted); background:#f1f2f3; padding:2px 8px; border-radius:10px; }
+  .toc-search-wrap { position:relative; margin-bottom:14px; }
+  .toc input { width:100%; padding:8px 10px; font-size:13px; border:1px solid var(--line); border-radius:6px; background:#fafbfc; box-sizing:border-box; }
+  .toc input:focus { outline:none; border-color:var(--accent); }
+  .toc-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:18px; line-height:1; color:var(--muted); cursor:pointer; display:none; }
+  .toc-clear:hover { color:var(--text); }
+  .toc ul { list-style:none; margin:0; padding:0; overflow:auto; max-height:72vh; }
+  .toc li { margin:0 0 7px 0; }
+  .toc li a { display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text); padding:7px 10px; border-radius:6px; font-size:13px; transition:all .15s; }
+  .toc li a .num { color:var(--muted); font-size:11px; min-width:16px; text-align:center; }
+  .toc li a .title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .toc li a .badge { font-size:10px; padding:1px 6px; border-radius:10px; }
+  .toc li a:hover { background:#f4f5f7; color:var(--accent); }
+  .toc li a.active { background:#ffeef4; color:var(--accent); border-left:3px solid var(--accent); padding-left:7px; }
+  .toc-empty { text-align:center; color:var(--muted); padding:20px; font-size:13px; display:none; }
   .main { flex:1; min-width:0; }
   header.page h1 { font-size:24px; margin:0 0 6px; }
   header.page .head { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
@@ -75,10 +85,19 @@
 <body>
 <a class="back-home" href="../../../index.html">← 返回主页</a>
 <div class="wrap">
-  <nav class="toc" id="toc">
-    <h3>动态导览</h3>
-    <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
-    <ul id="toc-list"><li><a href="#dyn-1">#1 Milthm雨EP事件</a></li><li><a href="#dyn-2">#2 无标题</a></li><li><a href="#dyn-3">#3 Milthm 内部1月8日事件说明</a></li><li><a href="#dyn-4">#4 分享图片</a></li><li><a href="#dyn-5">#5 分享图片</a></li><li><a href="#dyn-6">#6 取消Berry Melody联动的是伊之歌，因为Eric威胁说要清算伊之歌“擅自上架联动”，伊之歌为了避免被波及，当晚就</a></li><li><a href="#dyn-7">#7 你Milthm说要绕过我私下找曲师，骗他们补签独占合同，我都忍了，因为你Eric信誓旦旦地对星白承诺说会将钱直接打给我，</a></li><li><a href="#dyn-8">#8 【自用备份】Milthm支线第1章 Kiyotsuki部分</a></li><li><a href="#dyn-9">#9 【豆知识】</a></li><li><a href="#dyn-10">#10 对的对的😋这实在是太雅了😋我要的就是这个啊😋</a></li><li><a href="#dyn-11">#11 rotaeno这个主线剧透公告就挺好的</a></li><li><a href="#dyn-12">#12 rest in peace.</a></li><li><a href="#dyn-13">#13 分享动态</a></li><li><a href="#dyn-14">#14 Milthm能不能不要再骚扰我身边所有你们能找到的和我玩得好的人打探我最近在做什么</a></li><li><a href="#dyn-15">#15 分享动态</a></li><li><a href="#dyn-16">#16 ChatGPT AI生图真是太好用了</a></li><li><a href="#dyn-17">#17 『花园1 Boss演示』预言家玛帕斯 &amp; 渡鸦劳姆</a></li><li><a href="#dyn-18">#18 推荐几首shimaL的曲子</a></li><li><a href="#dyn-19">#19 …shimaL？？？</a></li><li><a href="#dyn-20">#20 我在无数次尝试和Eric（超级练习册）交涉无果后，通过某非商业国产音乐游戏的主催传话，艰难得知：Milthm试图绕过我直</a></li><li><a href="#dyn-21">#21 笑了</a></li><li><a href="#dyn-22">#22 生日快乐，被遗忘的孩子</a></li><li><a href="#dyn-23">#23 分享动态</a></li><li><a href="#dyn-24">#24 事实证明我就算什么都不做，这个音游圈子也会追我追到天涯海角</a></li><li><a href="#dyn-25">#25 分享动态</a></li><li><a href="#dyn-26">#26 我的人生就像一个灌汤包。</a></li><li><a href="#dyn-27">#27 太爽了</a></li><li><a href="#dyn-28">#28 分享动态</a></li><li><a href="#dyn-29">#29 命理歪曲的恶毒之迷宫</a></li><li><a href="#dyn-30">#30 太正确了，就这点我都强调过好多次，你既然“不是”你就别写，既然不是了还写他干啥</a></li><li><a href="#dyn-31">#31 我的天啊ai大人</a></li><li><a href="#dyn-32">#32 分享动态</a></li><li><a href="#dyn-33">#33 答案居然就藏在我最相信但一直都没能真正理解的牌面里</a></li><li><a href="#dyn-34">#34 分享动态</a></li><li><a href="#dyn-35">#35 以后某音游出点啥破事全赖我身上得了</a></li><li><a href="#dyn-36">#36 关我屁事</a></li><li><a href="#dyn-37">#37 分享动态</a></li><li><a href="#dyn-38">#38 分享动态</a></li><li><a href="#dyn-39">#39 『花园1 Boss演示』茏渠的撺掇者 - 宁芙#1</a></li><li><a href="#dyn-40">#40 Milthm请停止日夜骚扰我身边的朋友，你们怎么做这个游戏是你们自己的事情，我有自己的日子要过，我并非为了Milthm而</a></li><li><a href="#dyn-41">#41 这黄键蛇这么敢写</a></li><li><a href="#dyn-42">#42 『方时雨城回放』Boss锅炉驱动者 演示#1</a></li><li><a href="#dyn-43">#43 『方时雨城回放』难绷PVP#1</a></li><li><a href="#dyn-44">#44 冰冻僵尸和冰柱……好爽……</a></li><li><a href="#dyn-45">#45 【M-ediacara 原创曲】Gradient Boosting - cybermiso</a></li><li><a href="#dyn-46">#46 ​『非商业音乐游戏运营模拟器』宣传</a></li><li><a href="#dyn-47">#47 電子の海 - QtS、MoryueCi【Rhythmic Commons | 一专先行曲】</a></li><li><a href="#dyn-48">#48 『终与始的轇轕 · 十之倾斜 ①』</a></li><li><a href="#dyn-49">#49 Milthm主线第2章《因你而存在的理想国》约曲揭秘：曲师都知道些什么？！</a></li><li><a href="#dyn-50">#50 产品设计分享：Milthm AVG 模式剧情编辑器</a></li><li><a href="#dyn-51">#51 我之前走的时候给Milthm谈好了数场联动。</a></li><li><a href="#dyn-52">#52 某音游只顾着自己游戏的热度高不高、自己的成员爽不爽，​根本就不把和你们合作的曲师和其他音游的staff当人。联动想吹就吹</a></li><li><a href="#dyn-53">#53 产品设计杂谈：有关《Milthm》主线第二章的小节标题</a></li><li><a href="#dyn-54">#54 百感交集。</a></li><li><a href="#dyn-55">#55 我这里之后大概率会加入一个现存的非商业音乐社团（先保密）！会开一张新的剧情专辑。</a></li><li><a href="#dyn-56">#56 分享动态</a></li><li><a href="#dyn-57">#57 转发动态</a></li><li><a href="#dyn-58">#58 分享动态</a></li><li><a href="#dyn-59">#59 分享动态</a></li><li><a href="#dyn-60">#60 我为《梦见霖音：Milthm》留下了两株特殊的作物。</a></li><li><a href="#dyn-61">#61 转发动态</a></li><li><a href="#dyn-62">#62 转发动态</a></li><li><a href="#dyn-63">#63 关于近期针对本人的网络不实言论，已固定全部证据，并已向公安机关报案。</a></li></ul>
+      <nav class="toc" id="toc">
+    <div class="toc-head">
+      <h3 class="toc-title">动态导览</h3>
+      <span class="toc-count" id="toc-count">63</span>
+    </div>
+    <div class="toc-search-wrap">
+      <input type="text" id="toc-search" placeholder="搜索标题/关键词...">
+      <span class="toc-clear" id="toc-clear">&#215;</span>
+    </div>
+    <ul id="toc-list"><li><a href="#dyn-1"><span class="num">#1</span><span class="title">Milthm雨EP事件</span><span class="badge">专栏</span></a></li><li><a href="#dyn-2"><span class="num">#2</span><span class="title">无标题</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-3"><span class="num">#3</span><span class="title">Milthm 内部1月8日事件说明</span><span class="badge">专栏</span></a></li><li><a href="#dyn-4"><span class="num">#4</span><span class="title">分享图片</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-5"><span class="num">#5</span><span class="title">分享图片</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-6"><span class="num">#6</span><span class="title">取消Berry Melody联动的是伊之歌，因为Eric威胁说要清算伊之歌“擅自上架联动”，伊之歌为了避免被波及，当晚就</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-7"><span class="num">#7</span><span class="title">你Milthm说要绕过我私下找曲师，骗他们补签独占合同，我都忍了，因为你Eric信誓旦旦地对星白承诺说会将钱直接打给我，</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-8"><span class="num">#8</span><span class="title">【自用备份】Milthm支线第1章 Kiyotsuki部分</span><span class="badge">专栏</span></a></li><li><a href="#dyn-9"><span class="num">#9</span><span class="title">【豆知识】</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-10"><span class="num">#10</span><span class="title">对的对的😋这实在是太雅了😋我要的就是这个啊😋</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-11"><span class="num">#11</span><span class="title">rotaeno这个主线剧透公告就挺好的</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-12"><span class="num">#12</span><span class="title">rest in peace.</span><span class="badge">转发</span></a></li><li><a href="#dyn-13"><span class="num">#13</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-14"><span class="num">#14</span><span class="title">Milthm能不能不要再骚扰我身边所有你们能找到的和我玩得好的人打探我最近在做什么</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-15"><span class="num">#15</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-16"><span class="num">#16</span><span class="title">ChatGPT AI生图真是太好用了</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-17"><span class="num">#17</span><span class="title">『花园1 Boss演示』预言家玛帕斯 &amp; 渡鸦劳姆</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-18"><span class="num">#18</span><span class="title">推荐几首shimaL的曲子</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-19"><span class="num">#19</span><span class="title">…shimaL？？？</span><span class="badge">转发</span></a></li><li><a href="#dyn-20"><span class="num">#20</span><span class="title">我在无数次尝试和Eric（超级练习册）交涉无果后，通过某非商业国产音乐游戏的主催传话，艰难得知：Milthm试图绕过我直</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-21"><span class="num">#21</span><span class="title">笑了</span><span class="badge">转发</span></a></li><li><a href="#dyn-22"><span class="num">#22</span><span class="title">生日快乐，被遗忘的孩子</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-23"><span class="num">#23</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-24"><span class="num">#24</span><span class="title">事实证明我就算什么都不做，这个音游圈子也会追我追到天涯海角</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-25"><span class="num">#25</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-26"><span class="num">#26</span><span class="title">我的人生就像一个灌汤包。</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-27"><span class="num">#27</span><span class="title">太爽了</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-28"><span class="num">#28</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-29"><span class="num">#29</span><span class="title">命理歪曲的恶毒之迷宫</span><span class="badge">转发</span></a></li><li><a href="#dyn-30"><span class="num">#30</span><span class="title">太正确了，就这点我都强调过好多次，你既然“不是”你就别写，既然不是了还写他干啥</span><span class="badge">转发</span></a></li><li><a href="#dyn-31"><span class="num">#31</span><span class="title">我的天啊ai大人</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-32"><span class="num">#32</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-33"><span class="num">#33</span><span class="title">答案居然就藏在我最相信但一直都没能真正理解的牌面里</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-34"><span class="num">#34</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-35"><span class="num">#35</span><span class="title">以后某音游出点啥破事全赖我身上得了</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-36"><span class="num">#36</span><span class="title">关我屁事</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-37"><span class="num">#37</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-38"><span class="num">#38</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-39"><span class="num">#39</span><span class="title">『花园1 Boss演示』茏渠的撺掇者 - 宁芙#1</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-40"><span class="num">#40</span><span class="title">Milthm请停止日夜骚扰我身边的朋友，你们怎么做这个游戏是你们自己的事情，我有自己的日子要过，我并非为了Milthm而</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-41"><span class="num">#41</span><span class="title">这黄键蛇这么敢写</span><span class="badge">转发</span></a></li><li><a href="#dyn-42"><span class="num">#42</span><span class="title">『方时雨城回放』Boss锅炉驱动者 演示#1</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-43"><span class="num">#43</span><span class="title">『方时雨城回放』难绷PVP#1</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-44"><span class="num">#44</span><span class="title">冰冻僵尸和冰柱……好爽……</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-45"><span class="num">#45</span><span class="title">【M-ediacara 原创曲】Gradient Boosting - cybermiso</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-46"><span class="num">#46</span><span class="title">​『非商业音乐游戏运营模拟器』宣传</span><span class="badge">专栏</span></a></li><li><a href="#dyn-47"><span class="num">#47</span><span class="title">電子の海 - QtS、MoryueCi【Rhythmic Commons | 一专先行曲】</span><span class="badge">视频投稿</span></a></li><li><a href="#dyn-48"><span class="num">#48</span><span class="title">『终与始的轇轕 · 十之倾斜 ①』</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-49"><span class="num">#49</span><span class="title">Milthm主线第2章《因你而存在的理想国》约曲揭秘：曲师都知道些什么？！</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-50"><span class="num">#50</span><span class="title">产品设计分享：Milthm AVG 模式剧情编辑器</span><span class="badge">专栏</span></a></li><li><a href="#dyn-51"><span class="num">#51</span><span class="title">我之前走的时候给Milthm谈好了数场联动。</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-52"><span class="num">#52</span><span class="title">某音游只顾着自己游戏的热度高不高、自己的成员爽不爽，​根本就不把和你们合作的曲师和其他音游的staff当人。联动想吹就吹</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-53"><span class="num">#53</span><span class="title">产品设计杂谈：有关《Milthm》主线第二章的小节标题</span><span class="badge">专栏</span></a></li><li><a href="#dyn-54"><span class="num">#54</span><span class="title">百感交集。</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-55"><span class="num">#55</span><span class="title">我这里之后大概率会加入一个现存的非商业音乐社团（先保密）！会开一张新的剧情专辑。</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-56"><span class="num">#56</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-57"><span class="num">#57</span><span class="title">转发动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-58"><span class="num">#58</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-59"><span class="num">#59</span><span class="title">分享动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-60"><span class="num">#60</span><span class="title">我为《梦见霖音：Milthm》留下了两株特殊的作物。</span><span class="badge">图片动态</span></a></li><li><a href="#dyn-61"><span class="num">#61</span><span class="title">转发动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-62"><span class="num">#62</span><span class="title">转发动态</span><span class="badge">转发</span></a></li><li><a href="#dyn-63"><span class="num">#63</span><span class="title">关于近期针对本人的网络不实言论，已固定全部证据，并已向公安机关报案。</span><span class="badge">图片动态</span></a></li></ul>
+    <p class="toc-empty" id="toc-empty">未找到匹配项</p>
+  </nav></ul>
+    <p class="toc-empty" id="toc-empty">未找到匹配项</p>
   </nav>
   <main class="main">
     <header class="page">
@@ -533,28 +552,63 @@
 (function(){
   var toc = document.getElementById('toc-list');
   var input = document.getElementById('toc-search');
+  var clearBtn = document.getElementById('toc-clear');
+  var emptyMsg = document.getElementById('toc-empty');
+  var countEl = document.getElementById('toc-count');
   var items = Array.prototype.slice.call(toc.querySelectorAll('li'));
-  input.addEventListener('input', function(){
-    var q = input.value.toLowerCase();
+  var total = items.length;
+  if (countEl) countEl.textContent = total;
+
+  function filter(q){
+    q = (q||'').toLowerCase();
+    var shown = 0;
     items.forEach(function(li){
-      li.style.display = li.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+      var match = li.textContent.toLowerCase().indexOf(q) >= 0;
+      li.style.display = match ? '' : 'none';
+      if (match) shown++;
     });
+    if (emptyMsg) emptyMsg.style.display = shown ? 'none' : 'block';
+    if (clearBtn) clearBtn.style.display = q ? 'inline' : 'none';
+  }
+  input.addEventListener('input', function(){ filter(input.value); });
+  if (clearBtn){
+    clearBtn.addEventListener('click', function(){
+      input.value = '';
+      clearBtn.style.display = 'none';
+      filter('');
+      input.focus();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ input.value = ''; clearBtn && (clearBtn.style.display='none'); filter(''); }
+  });
+  toc.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a || !a.hash) return;
+    e.preventDefault();
+    var el = document.querySelector(a.hash);
+    if (el){
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.pushState(null, '', a.hash);
+    }
   });
   var observer = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.isIntersecting) {
         var id = entry.target.getAttribute('id');
         toc.querySelectorAll('a').forEach(function(a){
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          var act = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('active', act);
+          if (act){ a.scrollIntoView({block:'nearest', inline:'nearest'}); }
         });
       }
     });
-  }, {rootMargin: '-15% 0px -70% 0px', threshold: 0});
-  document.querySelectorAll('article.dyn').forEach(function(el){
+  }, {rootMargin: '-10% 0px -65% 0px', threshold: 0});
+  document.querySelectorAll('article.dyn, article.card').forEach(function(el){
     observer.observe(el);
   });
 })();
-</script>
+</script></script></script></script></script>
 
 </body>
 </html>

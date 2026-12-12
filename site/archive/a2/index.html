@@ -22,7 +22,7 @@
   .main { flex:1; min-width:0; }
   .card { background:#fff; border-radius:8px; padding:32px 40px; }
   .card { background: #fff; border-radius: 8px; padding: 32px 40px; }
-  .cover { width: 100%; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--line); }
+  .cover { max-width:600px; max-height:360px; object-fit:cover; border-radius:6px; margin-bottom:20px; border:1px solid var(--line); display:block; }
   h1.title { font-size: 28px; line-height: 1.4; margin: 0 0 16px; }
   .meta { display: flex; align-items: center; gap: 12px; color: var(--muted);
     font-size: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
@@ -35,7 +35,7 @@
   .intro { color: var(--text); }
   .rule { color: var(--muted); letter-spacing: 2px; overflow: hidden; white-space: nowrap; margin: 20px 0; }
   figure { margin: 20px auto; text-align: center; }
-  figure img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  figure img { max-width:520px; height:auto; border-radius:6px; border:1px solid var(--line); background:#fff; }
   figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; text-align: left;
     background: #f6f7f8; border-left: 3px solid var(--accent); padding: 6px 10px; border-radius: 0 4px 4px 0; }
   hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }

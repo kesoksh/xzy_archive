@@ -1,5 +1,141 @@
 [
   {
+    "id": "1281233193017540615",
+    "type": "DYNAMIC_TYPE_FORWARD",
+    "is_orig": false,
+    "pub_ts": 1797148749,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "1281233193017540615",
+    "bvid": "",
+    "text": "转发动态",
+    "kind": "纯文本",
+    "title": "",
+    "url": "",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 1,
+      "like": 4
+    },
+    "link": "https://t.bilibili.com/1281233193017540615",
+    "orig": {
+      "id": "1279780068183244881",
+      "type": "DYNAMIC_TYPE_AV",
+      "is_orig": true,
+      "pub_ts": 1796810417,
+      "author": "caffeine_Pendula",
+      "face": "https://i2.hdslb.com/bfs/face/47c3f0251ef09fac207a9fb2fb9c104a79937565.jpg",
+      "rid": "",
+      "bvid": "BV1P2ChzsEMF",
+      "text": "音游构想：caffeineP\n程序：ChatGPT\n曲目：The Entertainer\n作曲：Scott Joplin\n谱面：ChatGPT\n游玩：caffeineP\n如你所见，这是一款由 GPT-6 编程并生成谱面的 9k 定轨非下落式音游，旨在还原乐曲的演奏感。几年前我在学校宿舍的洗手间里想到，“三角形向角落收缩”可以作为音符的视觉提示，而如今 AI 把我的想法变成了现实。",
+      "kind": "视频",
+      "title": "由 GPT 编程、写谱的音游是什么样？The Entertainer 游玩录像",
+      "url": "https://www.bilibili.com/video/BV1P2ChzsEMF",
+      "pics": [
+        "https://i2.hdslb.com/bfs/archive/32240cdb4ccec53fcbcc238085a9ab597a69e4b5.jpg"
+      ],
+      "extra": "2814 播放 / 1 弹幕 · 04:10",
+      "stats": {
+        "fwd": 0,
+        "cmt": 0,
+        "like": 0
+      },
+      "link": "https://t.bilibili.com/1279780068183244881"
+    }
+  },
+  {
+    "id": "1281216773358616600",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1797144926,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "418635491",
+    "bvid": "",
+    "text": "有Milthm制作组成员给我动态点赞，被Eric（超级练习册）直接问责了，现在那个成员和Milthm爆了。",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1281216773358616600",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 10
+    },
+    "link": "https://t.bilibili.com/1281216773358616600"
+  },
+  {
+    "id": "1281216253724196865",
+    "type": "DYNAMIC_TYPE_FORWARD",
+    "is_orig": false,
+    "pub_ts": 1797144805,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "1281216253724196865",
+    "bvid": "",
+    "text": "转发动态",
+    "kind": "纯文本",
+    "title": "",
+    "url": "",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 3
+    },
+    "link": "https://t.bilibili.com/1281216253724196865",
+    "orig": {
+      "id": "1281215794115510275",
+      "type": "DYNAMIC_TYPE_ARTICLE",
+      "is_orig": true,
+      "pub_ts": 1797144698,
+      "author": "Otokaze_Official",
+      "face": "https://i2.hdslb.com/bfs/face/a6a5a344510a993a39c5b359a6653ba8b11f1e65.jpg",
+      "rid": "",
+      "bvid": "",
+      "text": "今后，本账号仅作为商业制作案件的窗口保留。如您有正式的商业作曲、编曲或原创音乐制作委托，请务必在确认以下基本条件后，通过工作邮箱与我联系（非商业合作、免费请求或私人闲聊邮件一律不予回复）：\n【商业制作委托基本条件】\n整首歌曲全流程制作（作曲、编曲、混音及母带）：70,000日元（JPY） 起\n共同创作 / 客座合作（Featuring）：50,000日元（JPY） 起\n支付方式：仅支持 PayPal 预付款（确认收款后正式开始制作，跨境手续费需由委托方承担）\n...",
+      "kind": "图文",
+      "title": "【关于今后商业制作委托标准及版权授权调整的公告】",
+      "url": "https://www.bilibili.com/opus/1281215794115510275",
+      "pics": [],
+      "extra": "",
+      "stats": {
+        "fwd": 0,
+        "cmt": 0,
+        "like": 0
+      },
+      "link": "https://t.bilibili.com/1281215794115510275"
+    }
+  },
+  {
+    "id": "1280988869561417728",
+    "type": "DYNAMIC_TYPE_ARTICLE",
+    "is_orig": false,
+    "pub_ts": 1797091863,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "54352563",
+    "bvid": "",
+    "text": "对比Milthm主笔老师Kozak的初稿，Kiyotsuki所负责部分整理。\n不包含初稿弃用内容。\n不包含重复行文或大致重复的行文。\n公开本篇专栏已获得原主笔Kozak老师许可。\n一　两份稿件与阅读方法\n初稿共 7 节、1,436 个非空正文段。近终稿共 12 节、2,186 个非空段，含节号、选项和流程备注。\n“初”和“近”分别表示两稿从 1 起算的非空段号。初稿按 Word 正文段落计，近终稿按 TXT 非空行计。L 是这份 TXT 从 1 起算的原始行号，空行也计入。引文保留原字词与标点，去掉行首行尾空白。\n...",
+    "kind": "图文",
+    "title": "【自用备份】Milthm主线第2章 Kiyotsuki部分",
+    "url": "https://www.bilibili.com/opus/1280988869561417728",
+    "pics": [
+      "https://i0.hdslb.com/bfs/new_dyn/a860b567050e89b1ac937008a2d37e2811930395.png"
+    ],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 1,
+      "like": 12
+    },
+    "link": "https://t.bilibili.com/1280988869561417728"
+  },
+  {
     "id": "1280955278627438594",
     "type": "DYNAMIC_TYPE_ARTICLE",
     "is_orig": false,
@@ -3404,6 +3540,30 @@
     }
   },
   {
+    "id": "1279178729799548935",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1796670407,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "418085369",
+    "bvid": "",
+    "text": "刚刚在整理QQ邮箱时发现自己漏收了一封2026年10月3日的邮件。\n我原本以为是日文诈骗邮件，直到我点开翻译，其内说的是有一部分人正打算有组织性地发起对我很不利的声讨。\n国庆节发生了什么，好难猜啊。\n那请问为什么会有日本人知晓即将发生什么呢？\n一个日本人是怎么提前知道我会被网暴的呢？\n\n幸好，不是每个旁观者都被蒙在鼓里。\n感谢这位日本朋友。",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1279178729799548935",
+    "pics": [
+      "https://i0.hdslb.com/bfs/new_dyn/005a2b18b56b76260deabe0dbe17927911930395.jpg"
+    ],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 0
+    },
+    "link": "https://t.bilibili.com/1279178729799548935"
+  },
+  {
     "id": "1278972202006347776",
     "type": "DYNAMIC_TYPE_DRAW",
     "is_orig": false,
@@ -3610,6 +3770,28 @@
     "link": "https://t.bilibili.com/1273545652557578241"
   },
   {
+    "id": "1273539042572501014",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1795357315,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "416445506",
+    "bvid": "",
+    "text": "屡屡在我雷点上蹦迪的Milthm制作组真的牛逼大了啊，发现全平台都骚扰不到我之后就来骚扰我的亲友。被我的亲友切割之后，直接在和我合作过的曲师身上下手了对吧？",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1273539042572501014",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 0
+    },
+    "link": "https://t.bilibili.com/1273539042572501014"
+  },
+  {
     "id": "1271893636363059209",
     "type": "DYNAMIC_TYPE_FORWARD",
     "is_orig": false,
@@ -3676,6 +3858,28 @@
       "like": 29
     },
     "link": "https://t.bilibili.com/1271372270280900616"
+  },
+  {
+    "id": "1271213249106280465",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1794815799,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "415749764",
+    "bvid": "",
+    "text": "今天以超级练习册（Eric）为首的，数名对我发起过直接攻击的Milthm相关人士，在小红书像耍猴一般将我拉入了一个群聊。\n\n请Milthm相关的人士对他人持有最基础的尊重。\n多少的玩家都等着玩Milthm后续内容呢，把所有的精力花在让我恶心上，你们对得起玩家吗？",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1271213249106280465",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 2
+    },
+    "link": "https://t.bilibili.com/1271213249106280465"
   },
   {
     "id": "1270897040714367001",
@@ -4251,6 +4455,28 @@
       },
       "link": "https://t.bilibili.com/1255288455268663301"
     }
+  },
+  {
+    "id": "1256315725504577574",
+    "type": "DYNAMIC_TYPE_DRAW",
+    "is_orig": false,
+    "pub_ts": 1791347199,
+    "author": "杉原夜季Official",
+    "face": "https://i1.hdslb.com/bfs/face/00248ad1f79c8897b73561c91094e7fdd9b7cee6.jpg",
+    "rid": "411553221",
+    "bvid": "",
+    "text": "我本来不想做任何回应，但有人居然说我向Milthm索要七万元天价酬劳。\n\n我来说说真相。\n\n事实：\n1. Milthm新团队找到我，要求0元买断我所有剧情和谱面的署名权，让我的名字不再出现在游戏内。\n2. Milthm新团队要求我转让所有的（这意味着远不限于主线第三章）独占曲版权给他们，并且没提到给我一分钱。并且使用“如果我不转让，游戏就没法更新，到时候社区只会觉得是你不让Milthm更新”来威胁我。\n3. Milthm要求买断我的所有现存剧情、从第二章尾声到第五章完结的所有大纲、支线第二章开始的现存所有支线大纲，并且请求我帮忙润色后续所有剧情，还提出剧情可能有盈利倾向。\n我综合市场价给出了市场价三分之一的价钱，对方说买不起，我就给出了甚至比这个还要低得多的价钱，并且对方欣然同意。\n\n首先这里面有几个点：\n1. Milthm完全可以不使用我写的剧情，并且不支付这笔费用。我从未强迫Milthm使用我的剧情，剧情组两位新人都是我亲自审核进来的，没必要给他们使绊子。另外，Milthm第一任主笔Kozak也是我亲自请来的。\n2. 所谓的七万元，这根本不是最终谈判价格，最终谈判价格请询问Milthm现任剧情组。\n3. 提出不再让我的名字出现在Milthm的人是Noir-D。并且被新团队认真考虑是否采纳。\n4. 我明确对“不让我的名字出现在游戏内”表达了拒绝。尽管如此，新团队还是自作主张对组内说“已经和小章鱼谈妥并拿回了雨EP”。\n\n这篇动态仅写给真心热爱Milthm并且被蒙在鼓里的玩家。",
+    "kind": "图文",
+    "title": "",
+    "url": "https://www.bilibili.com/opus/1256315725504577574",
+    "pics": [],
+    "extra": "",
+    "stats": {
+      "fwd": 0,
+      "cmt": 0,
+      "like": 0
+    },
+    "link": "https://t.bilibili.com/1256315725504577574"
   },
   {
     "id": "1254314146187444225",

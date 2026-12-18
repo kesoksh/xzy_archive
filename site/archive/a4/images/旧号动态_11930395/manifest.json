@@ -1012,6 +1012,22 @@
       "bytes": 701179,
       "ok": true,
       "_added_by": "localize_images.js"
+    },
+    {
+      "index": 135,
+      "url": "https://i2.hdslb.com/bfs/archive/32240cdb4ccec53fcbcc238085a9ab597a69e4b5.jpg",
+      "file": "图_3b8d0e407f.jpg",
+      "bytes": 235028,
+      "ok": true,
+      "_added_by": "localize_images.js"
+    },
+    {
+      "index": 136,
+      "url": "https://i0.hdslb.com/bfs/new_dyn/005a2b18b56b76260deabe0dbe17927911930395.jpg",
+      "file": "图_3decda4f24.jpg",
+      "bytes": 1813340,
+      "ok": true,
+      "_added_by": "localize_images.js"
     }
   ]
 }
